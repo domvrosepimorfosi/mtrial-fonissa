@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Η Δίκη της Φραγκογιαννούς – Mock Trial για τη Φόνισσα</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --accent: #0f172a;
+      --accent-soft: #e0f2fe;
+      --accent-alt: #0e7490;
+      --text-main: #0f172a;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #e0f2fe 0, #f8fafc 45%, #e5e7eb 100%);
+      color: var(--text-main);
+    }
+
+    header {
+      padding: 1.2rem 1rem 0.3rem;
+      text-align: center;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      height: 52px;
+      width: auto;
+    }
+
+    header h1 {
+      margin: 0.2rem 0;
+      font-size: 1.7rem;
+      color: var(--accent);
+    }
+
+    header p {
+      margin: 0.2rem 0 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      width: 100%;
+    }
+
+    main {
+      max-width: 950px;
+      margin: 0 auto 2rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 0.3rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5f5;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .step-dot.active {
+      background: var(--accent-alt);
+      transform: scale(1.2);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.4rem 1.3rem;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.08);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(6px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: var(--accent);
+      text-align: left;
+    }
+
+    h3 {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.2rem 0 0.6rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: var(--accent-alt);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 4px 10px rgba(15,118,110,0.2);
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+      box-shadow: none;
+    }
+
+    button.small {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(15,118,110,0.25);
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.2rem 0 0.45rem;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent-alt);
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.35);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .role-box {
+      border-radius: 10px;
+      border: 1px dashed #bfdbfe;
+      padding: 0.6rem 0.7rem;
+      background: #eff6ff;
+    }
+
+    .role-box.def {
+      background: #ecfdf3;
+      border-color: #bbf7d0;
+    }
+
+    .role-box.judges {
+      background: #fef9c3;
+      border-color: #facc15;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 0.2rem;
+    }
+
+    .badge.def {
+      background: #bbf7d0;
+      color: #166534;
+    }
+
+    .badge.judges {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .vote-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .vote-box {
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      background: #fafafa;
+      border: 1px dashed var(--border);
+    }
+
+    .vote-results {
+      margin-top: 0.6rem;
+      font-size: 0.92rem;
+    }
+
+    .bar-chart {
+      margin-top: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .bar-label {
+      width: 160px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 12px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg,#0f172a,#0ea5e9);
+      min-width: 2%;
+    }
+
+    .bar-fill.alt {
+      background: linear-gradient(90deg,#15803d,#22c55e);
+    }
+
+    .bar-fill.neutral {
+      background: linear-gradient(90deg,#4b5563,#9ca3af);
+    }
+
+    .timer-display {
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    .timer-display span {
+      display: inline-block;
+      min-width: 2ch;
+    }
+
+    .inline-inputs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .inline-inputs input[type="number"] {
+      width: 70px;
+    }
+
+    .arg-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #f9fafb;
+    }
+
+    .arg-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    .witness-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #f9fafb;
+    }
+
+    .witness-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    .poem-box {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.7rem 0.8rem;
+      background: #f9fafb;
+      margin: 0.4rem 0 0.7rem;
+    }
+
+    .poem {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+
+    .rubric-block {
+      margin-top: 0.6rem;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      padding: 0.8rem 0.9rem 0.9rem;
+      background: radial-gradient(circle at top left,#e0f2fe 0,#f8fafc 50%,#ffffff 100%);
+    }
+
+    .rubric-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .rubric-title-row strong {
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .rubric-badge-round {
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .rubric-table {
+      margin-top: 0.6rem;
+      border-radius: 10px;
+      background: #f9fafb;
+      padding: 0.45rem 0.55rem 0.55rem;
+    }
+
+    .rubric-row {
+      display: grid;
+      grid-template-columns: 2.4fr 0.9fr 0.9fr;
+      gap: 0.35rem 0.5rem;
+      align-items: center;
+      font-size: 0.9rem;
+      padding: 0.18rem 0;
+    }
+
+    .rubric-row.header {
+      font-weight: 600;
+      color: var(--text-main);
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 0.2rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .rubric-row:not(.header) {
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .rubric-row:last-child {
+      border-bottom: none;
+    }
+
+    .rubric-col-label {
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 0.18rem 0.4rem;
+      border-radius: 999px;
+    }
+
+    .rubric-col-label.pros-col {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .rubric-col-label.def-col {
+      background: #bbf7d0;
+      color: #166534;
+    }
+
+    .rubric-label {
+      font-size: 0.88rem;
+      color: #374151;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .rubric-table input[type="number"] {
+      width: 56px;
+      margin: 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .rubric-input {
+      border-radius: 999px;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.35rem;
+    }
+
+    .rubric-input-pros {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .rubric-input-def {
+      background: #ecfdf3;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+
+    .rubric-input-pros:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.25);
+    }
+
+    .rubric-input-def:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22,163,74,0.25);
+    }
+
+    .round-progress {
+      margin-top: 0.6rem;
+    }
+
+    .round-track {
+      width: 100%;
+      height: 14px;
+      background: linear-gradient(90deg,#e5e7eb,#e0f2fe);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .round-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg,#1d4ed8,#16a34a);
+      width: 0%;
+      transition: width 0.35s ease-out;
+    }
+
+    .round-progress-label-text {
+      margin-top: 0.25rem;
+      font-size: 0.86rem;
+      color: #374151;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .round-results-text {
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      color: #374151;
+      text-align: justify;
+    }
+
+    .rubric-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.7rem 0.5rem 1.3rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    #print-summary {
+      display: none;
+      padding: 1.5rem;
+      max-width: 950px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+    }
+
+    #print-summary h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    #print-summary h2 {
+      font-size: 1.1rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    #print-summary h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.2rem;
+    }
+
+    #print-summary p {
+      line-height: 1.4;
+      text-align: justify;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.35rem;
+      }
+      .card {
+        padding: 1.1rem 0.95rem;
+      }
+      .rubric-row {
+        grid-template-columns: 1.9fr 0.8fr 0.8fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      footer {
+        display: none !important;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="site-logo">
+    <h1>Η Δίκη της Φραγκογιαννούς</h1>
+  </div>
+  <p>Mock trial για τη <em>Φόνισσα</em> του Αλέξανδρου Παπαδιαμάντη</p>
+  <div class="step-indicator" id="stepIndicator"></div>
+</header>
+
+<main>
+  <!-- Βήμα 1 – Εισαγωγή -->
+  <section class="card step active">
+    <h2>Βήμα 1: Πλαίσιο – Ποια είναι η Φραγκογιαννού;</h2>
+    <p>
+      Οι μαθητές/τριες έχουν ήδη διαβάσει αποσπάσματα από τη <strong>Φόνισσα</strong>.
+      Σε αυτή τη δραστηριότητα οργανώνουμε μια <strong>«Δίκη της Φραγκογιαννούς»</strong>,
+      για να σκεφτούμε πιο βαθιά τη σχέση ανάμεσα σε:
+    </p>
+    <ul>
+      <li>ατομική ευθύνη και κοινωνικά αίτια</li>
+      <li>ανθρώπινη δικαιοσύνη και θεία δικαιοσύνη</li>
+      <li>έγκλημα και θυματοποίηση</li>
+    </ul>
+
+    <div class="poem-box">
+      <div class="poem">
+«Άρχισε πράγματι να ψηλώνει ο νους της. Είχε παραλογίσει·
+και η εγκληματική ιδέα της βρεφοκτονίας είχε ριζώσει μέσα της.»
+      </div>
+    </div>
+
+    <p class="muted">
+      Στόχος της δίκης δεν είναι να «τιμωρήσουμε» απλώς τη Φραγκογιαννού,
+      αλλά να δούμε <strong>πόσο ένοχη</strong> και <strong>πόσο θύμα</strong> είναι
+      μέσα στην κοινωνία της εποχής της.
+    </p>
+
+    <h3>Κεντρικό ερώτημα</h3>
+    <p>
+      <strong>Η Φραγκογιαννού είναι περισσότερο ένοχη εγκληματίας ή περισσότερο θύμα
+      μιας σκληρής κοινωνίας;</strong>
+    </p>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" disabled>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Αρχική ψηφοφορία ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 2 – Αρχική ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 2: Αρχική ψηφοφορία</h2>
+    <p>
+      Πριν χωριστεί η τάξη σε ρόλους, οι μαθητές/τριες τοποθετούνται στο κεντρικό ερώτημα.
+      Ο/η εκπαιδευτικός σημειώνει πόσα χέρια σηκώθηκαν σε κάθε επιλογή.
+    </p>
+
+    <p><strong>«Πώς βλέπετε αυτή τη στιγμή τη Φραγκογιαννού;»</strong></p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Περισσότερο ένοχη εγκληματίας</strong>
+        <input type="number" id="pre-guilty" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Περισσότερο θύμα της κοινωνίας</strong>
+        <input type="number" id="pre-victim" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δεν είμαι σίγουρος/η</strong>
+        <input type="number" id="pre-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small" type="button" onclick="calculatePreVote()">Υπολογισμός &amp; γράφημα</button>
+
+    <div id="pre-results" class="vote-results"></div>
+    <div id="pre-chart" class="bar-chart"></div>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Ρόλοι δικαστηρίου ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 3 – Ρόλοι -->
+  <section class="card step">
+    <h2>Βήμα 3: Ρόλοι δικαστηρίου</h2>
+    <p>
+      Η τάξη χωρίζεται σε ομάδες με διαφορετικό ρόλο στη δίκη.
+    </p>
+
+    <div class="grid-2">
+      <div class="role-box">
+        <div class="badge">⚖️ Κατηγορία (Εισαγγελέας)</div>
+        <p>
+          Υποστηρίζει ότι η Φραγκογιαννού είναι
+          <strong>βαθιά ένοχη</strong> για τις βρεφοκτονίες:
+          έχει επίγνωση των πράξεών της, παραβιάζει βασικές
+          ηθικές και θρησκευτικές αξίες και πρέπει να θεωρηθεί
+          κυρίως εγκληματίας.
+        </p>
+      </div>
+      <div class="role-box def">
+        <div class="badge def">🕊️ Υπεράσπιση (Συνήγορος)</div>
+        <p>
+          Υποστηρίζει ότι η Φραγκογιαννού είναι σε μεγάλο βαθμό
+          <strong>θύμα</strong>: μιας άγριας φτώχειας, ενός
+          πατριαρχικού συστήματος, μιας ψυχικής διαταραχής.
+          Ζητά να αναγνωριστούν σοβαρά ελαφρυντικά.
+        </p>
+      </div>
+      <div class="role-box">
+        <div class="badge">👥 Μάρτυρες</div>
+        <p>
+          Μπαίνουν στη θέση προσώπων από το περιβάλλον της Φραγκογιαννούς
+          (συγγενείς, γειτόνισσες, διώκτες) που εμφανίζονται στο
+          σχολικό απόσπασμα και καταθέτουν στοιχεία υπέρ της Κατηγορίας
+          ή της Υπεράσπισης.
+        </p>
+      </div>
+      <div class="role-box judges">
+        <div class="badge judges">🏛️ Κριτές (ένορκοι)</div>
+        <p>
+          Παρακολουθούν προσεκτικά, κρατούν σημειώσεις για τα επιχειρήματα
+          και στο τέλος βγάζουν την απόφαση: πόσο ένοχη και πόσο θύμα
+          θεωρούν τη Φραγκογιαννού, με σύντομο σκεπτικό.
+        </p>
+      </div>
+    </div>
+
+    <p class="muted">
+      Μπορείτε εδώ να σημειώσετε πώς μοιράστηκαν οι μαθητές/τριες
+      ανάμεσα στις ομάδες (προαιρετικό):
+    </p>
+    <textarea id="roles-notes" placeholder="Σύντομη σημείωση για τη σύνθεση των ομάδων..."></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Φάκελος Κατηγορίας &amp; Υπεράσπισης ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 4 – Επιχειρήματα Κατηγορίας & Υπεράσπισης -->
+  <section class="card step">
+    <h2>Βήμα 4: Επιχειρήματα Κατηγορίας &amp; Υπεράσπισης</h2>
+    <p>
+      Οι δύο πλευρές οργανώνουν τον «φάκελο» τους. Μπορείτε να προσθέτετε
+      όσα πλαίσια επιχειρημάτων χρειάζεστε με τα κουμπιά
+      <strong>«Προσθήκη επιχειρήματος»</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>⚖️ Επιχειρήματα Κατηγορίας</h3>
+        <div id="pros-arguments"></div>
+        <button class="small" type="button" onclick="addArgumentCard('pros')">➕ Προσθήκη επιχειρήματος Κατηγορίας</button>
+        <p class="muted">
+          Ενδεικτικά: προμελέτη, συνειδητή επιλογή, βαρύτητα εγκλήματος.
+        </p>
+      </div>
+
+      <div>
+        <h3>🕊️ Επιχειρήματα Υπεράσπισης</h3>
+        <div id="def-arguments"></div>
+        <button class="small" type="button" onclick="addArgumentCard('def')">➕ Προσθήκη επιχειρήματος Υπεράσπισης</button>
+        <p class="muted">
+          Ενδεικτικά: φτώχεια, θέση γυναίκας, ψυχική κατάσταση, πίεση της κοινωνίας.
+        </p>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printArguments()">🖨️ Αποθήκευση / Εκτύπωση επιχειρημάτων σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Μάρτυρες &amp; καταθέσεις ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 5 – Μάρτυρες -->
+  <section class="card step">
+    <h2>Βήμα 5: Μάρτυρες &amp; καταθέσεις</h2>
+    <p>
+      Κάθε πλευρά σχεδιάζει πώς θα χρησιμοποιήσει μάρτυρες. 
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h3>⚖️ Μάρτυρες Κατηγορίας</h3>
+        <div id="pros-witnesses"></div>
+        <button class="small" type="button" onclick="addWitnessCard('pros')">➕ Προσθήκη επιπλέον μάρτυρα Κατηγορίας (προαιρετικά)</button>
+      </div>
+
+      <div>
+        <h3>🕊️ Μάρτυρες Υπεράσπισης</h3>
+        <div id="def-witnesses"></div>
+        <button class="small" type="button" onclick="addWitnessCard('def')">➕ Προσθήκη επιπλέον μάρτυρα Υπεράσπισης (προαιρετικά)</button>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:0.8rem;">
+      <button class="small secondary" type="button" onclick="printWitnesses()">🖨️ Αποθήκευση / Εκτύπωση μαρτύρων σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Διεξαγωγή δίκης ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 6 – Δίκη: χρονόμετρο & rubric -->
+  <section class="card step">
+    <h2>Βήμα 6: Διεξαγωγή δίκης – Χρονόμετρο &amp; αξιολόγηση</h2>
+    <p>
+      Σε αυτό το βήμα γίνεται η δίκη στην τάξη (αγορεύσεις, μάρτυρες, καταληκτικά
+      σχόλια). Το χρονόμετρο βοηθά να μοιραστεί δίκαια ο χρόνος. Οι κριτές
+     σημειώνουν την απόδοσή κάθε πλευράς.
+    </p>
+
+    <h3>Χρονόμετρο αγόρευσης</h3>
+    <div class="inline-inputs">
+      <label for="timer-minutes" class="muted">Λεπτά:</label>
+      <input type="number" id="timer-minutes" min="0" value="3">
+      <label for="timer-seconds" class="muted">Δευτ.:</label>
+      <input type="number" id="timer-seconds" min="0" max="59" value="0">
+      <label for="speaker-select" class="muted">Πλευρά που μιλά:</label>
+      <select id="speaker-select">
+        <option value="Κατηγορία">⚖️ Κατηγορία</option>
+        <option value="Υπεράσπιση">🕊️ Υπεράσπιση</option>
+        <option value="Μάρτυρες">👥 Μάρτυρες</option>
+      </select>
+    </div>
+
+    <div class="timer-display" id="timer-display">
+      <span id="display-min">03</span>:<span id="display-sec">00</span>
+    </div>
+    <p class="muted" id="current-speaker">Τώρα μιλά: Κατηγορία</p>
+
+    <div class="btn-row">
+      <button class="small" type="button" onclick="startTimer()">▶ Έναρξη</button>
+      <button class="small secondary" type="button" onclick="resetTimer()">⏹ Στοπ / Επαναφορά</button>
+    </div>
+
+    <h3>Rubric κριτών – απόδοση Κατηγορίας &amp; Υπεράσπισης</h3>
+    <ul>
+      <li>Χρησιμοποίησαν συγκεκριμένα στοιχεία από το κείμενο;</li>
+      <li>Η επιχειρηματολογία τους ήταν λογική και κατανοητή;</li>
+      <li>Σεβάστηκαν τον αντίλογο;</li>
+      <li>Έδωσαν σαφές συμπέρασμα;</li>
+    </ul>
+
+    <div class="rubric-block">
+      <div class="rubric-title-row">
+        <strong>Αξιολόγηση γύρου από τους κριτές</strong>
+        <span class="rubric-badge-round">Κλίμακα 1–4 ανά κριτήριο</span>
+      </div>
+      <p class="muted" style="margin-top:0.3rem;">
+        1 = χρειάζεται βελτίωση, 2 = ικανοποιητικά, 3 = πολύ καλά, 4 = εξαιρετικά.
+      </p>
+
+      <div class="rubric-table">
+        <div class="rubric-row header">
+          <div>Κριτήριο</div>
+          <div class="rubric-col-label pros-col">⚖️ Κατηγορία (1–4)</div>
+          <div class="rubric-col-label def-col">🕊️ Υπεράσπιση (1–4)</div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Χρήση στοιχείων από το κείμενο</div>
+          <div><input class="rubric-input rubric-input-pros" type="number" min="1" max="4" id="rubric-pros-1"></div>
+          <div><input class="rubric-input rubric-input-def" type="number" min="1" max="4" id="rubric-def-1"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Λογική &amp; οργάνωση επιχειρημάτων</div>
+          <div><input class="rubric-input rubric-input-pros" type="number" min="1" max="4" id="rubric-pros-2"></div>
+          <div><input class="rubric-input rubric-input-def" type="number" min="1" max="4" id="rubric-def-2"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Σεβασμός στον αντίλογο</div>
+          <div><input class="rubric-input rubric-input-pros" type="number" min="1" max="4" id="rubric-pros-3"></div>
+          <div><input class="rubric-input rubric-input-def" type="number" min="1" max="4" id="rubric-def-3"></div>
+        </div>
+
+        <div class="rubric-row">
+          <div class="rubric-label">Πειστικότητα συνολικού λόγου</div>
+          <div><input class="rubric-input rubric-input-pros" type="number" min="1" max="4" id="rubric-pros-4"></div>
+          <div><input class="rubric-input rubric-input-def" type="number" min="1" max="4" id="rubric-def-4"></div>
+        </div>
+      </div>
+
+      <div class="rubric-buttons-row">
+        <button class="small" type="button" onclick="calculateRoundScores()">📏 Υπολογισμός βαθμολογίας γύρου</button>
+        <button class="small secondary" type="button" onclick="printRound()">🖨️ Αποθήκευση / Εκτύπωση βαθμολογίας σε PDF</button>
+      </div>
+
+      <div id="round-results" class="round-results-text"></div>
+
+      <div class="round-progress">
+        <div class="round-track" id="round-progress-track">
+          <div class="round-fill" id="round-progress-fill"></div>
+        </div>
+        <div id="round-progress-label" class="round-progress-label-text"></div>
+      </div>
+    </div>
+
+    <textarea id="judges-notes" placeholder="Σημειώσεις κριτών (προαιρετικά)..."></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Τελική ψηφοφορία ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 7 – Τελική ψηφοφορία -->
+  <section class="card step">
+    <h2>Βήμα 7: Τελική ψηφοφορία – Ένοχη ή θύμα;</h2>
+    <p>
+      Μετά τη δίκη, οι μαθητές/τριες ψηφίζουν ξανά για το ίδιο ερώτημα.
+      Συγκρίνουμε την εικόνα «πριν» και «μετά».
+    </p>
+
+    <div class="vote-inputs">
+      <div class="vote-box">
+        <strong>Περισσότερο ένοχη εγκληματίας (μετά)</strong>
+        <input type="number" id="post-guilty" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Περισσότερο θύμα της κοινωνίας (μετά)</strong>
+        <input type="number" id="post-victim" min="0" value="0">
+      </div>
+      <div class="vote-box">
+        <strong>Δεν είμαι σίγουρος/η (μετά)</strong>
+        <input type="number" id="post-unsure" min="0" value="0">
+      </div>
+    </div>
+
+    <button class="small" type="button" onclick="calculatePostVote()">Υπολογισμός &amp; σύγκριση</button>
+
+    <div id="post-results" class="vote-results"></div>
+    <div id="post-chart" class="bar-chart"></div>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Συμπέρασμα κριτών ➜</button>
+    </div>
+  </section>
+
+  <!-- Βήμα 8 – Συμπέρασμα -->
+  <section class="card step">
+    <h2>Βήμα 8: Συμπέρασμα κριτών &amp; τάξης</h2>
+    <p>
+      Οι κριτές (και η τάξη συνολικά) διατυπώνουν ένα σύντομο συμπέρασμα:
+      <strong>πώς βλέπουμε τώρα τη Φραγκογιαννού;</strong>
+    </p>
+
+    <ul>
+      <li>Ποια επιχειρήματα της Κατηγορίας σας φάνηκαν πιο δυνατά;</li>
+      <li>Ποια επιχειρήματα της Υπεράσπισης σας έκαναν να σκεφτείτε διαφορετικά;</li>
+      <li>Πώς θα περιγράφατε τη σχέση «ένοχη – θύμα» σε 2–3 προτάσεις;</li>
+    </ul>
+
+    <textarea id="class-summary" placeholder="Συλλογικό συμπέρασμα (2–3 προτάσεις) για τη Φραγκογιαννού μετά τη δίκη..."></textarea>
+
+    <div class="btn-row" style="margin-top:0.8rem;">
+      <button class="small" type="button" onclick="printResults()">🖨️ Αποθήκευση / Εκτύπωση αποτελεσμάτων &amp; συμπεράσματος σε PDF</button>
+      <span></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="secondary" type="button" onclick="goToStep(0)">⬅ Επιστροφή στην αρχή</button>
+    </div>
+  </section>
+</main>
+
+<div id="print-summary"></div>
+
+<footer>
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<script>
+  // --- Πλοήγηση βημάτων ---
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const stepIndicator = document.getElementById('stepIndicator');
+  let currentStep = 0;
+
+  function buildStepDots() {
+    stepIndicator.innerHTML = '';
+    steps.forEach((_, idx) => {
+      const dot = document.createElement('div');
+      dot.className = 'step-dot' + (idx === 0 ? ' active' : '');
+      stepIndicator.appendChild(dot);
+    });
+  }
+
+  function updateStepDots() {
+    const dots = stepIndicator.querySelectorAll('.step-dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentStep);
+    });
+  }
+
+  function showStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    steps.forEach((step, i) => {
+      step.classList.toggle('active', i === index);
+    });
+    currentStep = index;
+    updateStepDots();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToStep(index) {
+    showStep(index);
+  }
+
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (currentStep < steps.length - 1) showStep(currentStep + 1);
+    });
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (currentStep > 0) showStep(currentStep - 1);
+    });
+  });
+
+  buildStepDots();
+
+  // --- Ψηφοφορίες ---
+  let preVote = { guilty: 0, victim: 0, unsure: 0 };
+
+  function calculatePreVote() {
+    const g = parseInt(document.getElementById('pre-guilty').value) || 0;
+    const v = parseInt(document.getElementById('pre-victim').value) || 0;
+    const u = parseInt(document.getElementById('pre-unsure').value) || 0;
+    const total = g + v + u;
+
+    preVote = { guilty: g, victim: v, unsure: u };
+
+    const resEl = document.getElementById('pre-results');
+    const chartEl = document.getElementById('pre-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pg = ((g / total) * 100).toFixed(1);
+    const pv = ((v / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Περισσότερο ένοχη: <strong>${g}</strong> (${pg}%), ` +
+      `Περισσότερο θύμα: <strong>${v}</strong> (${pv}%), ` +
+      `Αβέβαιοι: <strong>${u}</strong> (${pu}%).`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Ένοχη (πριν)', pg, 'guilty'));
+    chartEl.appendChild(makeBarRow('Θύμα (πριν)', pv, 'victim'));
+    chartEl.appendChild(makeBarRow('Αβέβαιοι (πριν)', pu, 'unsure'));
+  }
+
+  function calculatePostVote() {
+    const g = parseInt(document.getElementById('post-guilty').value) || 0;
+    const v = parseInt(document.getElementById('post-victim').value) || 0;
+    const u = parseInt(document.getElementById('post-unsure').value) || 0;
+    const total = g + v + u;
+
+    const resEl = document.getElementById('post-results');
+    const chartEl = document.getElementById('post-chart');
+
+    if (total === 0) {
+      resEl.textContent = 'Δεν έχουν καταγραφεί ψήφοι.';
+      chartEl.innerHTML = '';
+      return;
+    }
+
+    const pg = ((g / total) * 100).toFixed(1);
+    const pv = ((v / total) * 100).toFixed(1);
+    const pu = ((u / total) * 100).toFixed(1);
+
+    const diffG = g - preVote.guilty;
+    const diffV = v - preVote.victim;
+    const diffU = u - preVote.unsure;
+
+    function diffText(v) {
+      if (v > 0) return `(+${v})`;
+      if (v < 0) return `(${v})`;
+      return '(καμία μεταβολή)';
+    }
+
+    resEl.innerHTML =
+      `Σύνολο: <strong>${total}</strong> μαθητές/τριες – ` +
+      `Περισσότερο ένοχη: <strong>${g}</strong> (${pg}%) ${diffText(diffG)}, ` +
+      `Περισσότερο θύμα: <strong>${v}</strong> (${pv}%) ${diffText(diffV)}, ` +
+      `Αβέβαιοι: <strong>${u}</strong> (${pu}%) ${diffText(diffU)}.`;
+
+    chartEl.innerHTML = '';
+    chartEl.appendChild(makeBarRow('Ένοχη (μετά)', pg, 'guilty'));
+    chartEl.appendChild(makeBarRow('Θύμα (μετά)', pv, 'victim'));
+    chartEl.appendChild(makeBarRow('Αβέβαιοι (μετά)', pu, 'unsure'));
+  }
+
+  function makeBarRow(label, percent, type) {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    const labelEl = document.createElement('div');
+    labelEl.className = 'bar-label';
+    labelEl.textContent = `${label}`;
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    if (type === 'victim') fill.classList.add('alt');
+    if (type === 'unsure') fill.classList.add('neutral');
+    fill.style.width = `${Math.max(parseFloat(percent), 0.1)}%`;
+
+    track.appendChild(fill);
+
+    const pct = document.createElement('div');
+    pct.style.width = '40px';
+    pct.style.textAlign = 'right';
+    pct.style.fontSize = '0.85rem';
+    pct.textContent = `${percent}%`;
+
+    row.appendChild(labelEl);
+    row.appendChild(track);
+    row.appendChild(pct);
+
+    return row;
+  }
+
+  // --- Δυναμικά επιχειρήματα ---
+  function addArgumentCard(side) {
+    const containerId = side === 'pros' ? 'pros-arguments' : 'def-arguments';
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const index = container.querySelectorAll('.arg-card').length + 1;
+    const card = document.createElement('div');
+    card.className = 'arg-card';
+
+    const title = document.createElement('div');
+    title.className = 'arg-card-title';
+    title.textContent = `Επιχείρημα ${index}`;
+    card.appendChild(title);
+
+    const t1 = document.createElement('textarea');
+    t1.placeholder = 'Σύντομη διατύπωση επιχειρήματος...';
+    card.appendChild(t1);
+
+    const t2 = document.createElement('textarea');
+    t2.placeholder = 'Στήριξη από το κείμενο (σκηνή, φράση)...';
+    card.appendChild(t2);
+
+    const t3 = document.createElement('textarea');
+    t3.placeholder = 'Πώς το εξηγώ / παρουσιάζω στη δίκη;';
+    card.appendChild(t3);
+
+    container.appendChild(card);
+  }
+
+  // --- Δυναμικοί μάρτυρες (με προ-συμπληρωμένους ρόλους από το κείμενο) ---
+  function addWitnessCard(side, presetRole) {
+    const containerId = side === 'pros' ? 'pros-witnesses' : 'def-witnesses';
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const index = container.querySelectorAll('.witness-card').length + 1;
+    const card = document.createElement('div');
+    card.className = 'witness-card';
+
+    const title = document.createElement('div');
+    title.className = 'witness-card-title';
+    title.textContent = `Μάρτυρας ${index}`;
+    card.appendChild(title);
+
+    const nameField = document.createElement('input');
+    nameField.type = 'text';
+    nameField.placeholder = 'Ρόλος μάρτυρα (π.χ. γειτόνισσα, συγγενής)...';
+    if (presetRole) {
+      nameField.value = presetRole;
+    }
+    card.appendChild(nameField);
+
+    const t1 = document.createElement('textarea');
+    t1.placeholder = 'Τι γνωρίζει για τη Φραγκογιαννού; Ποια γεγονότα μπορεί να περιγράψει;';
+    card.appendChild(t1);
+
+    const t2 = document.createElement('textarea');
+    t2.placeholder = 'Πώς βοηθάει την Κατηγορία ή την Υπεράσπιση;';
+    card.appendChild(t2);
+
+    container.appendChild(card);
+  }
+
+  // Προ-συμπλήρωση μαρτύρων αποκλειστικά από κειμενικά πρόσωπα
+  function prefillWitnessesFromText() {
+    const prosRoles = [
+      'Δελχαρώ – λεχώνα, κόρη της Φραγκογιαννούς και μητέρα του άρρωστου βρέφους',
+      'Γειτόνισσα – μία από τις «γυναίκες και γραϊδιά της γειτονιάς» που σχολιάζουν τα κορίτσια και τη φτώχεια',
+      'Η άρρωστη μητέρα των δύο κορασίων (σκηνή με τη στέρνα)',
+      'Χωροφύλακας – ένας από τους διώκτες της Φραγκογιαννούς στο τέλος'
+    ];
+    const defRoles = [
+      'Αμέρσα – γεροντοκόρη θυγατέρα της Φραγκογιαννούς',
+      'Ο πατέρας της Χαδούλας – εργατικός και φρόνιμος, μιλά για τα παιδικά της χρόνια',
+      'Γυναίκα από τις «γυναίκες και γραϊδιά της γειτονιάς» που τονίζει τα βάρη των γυναικών και των κοριτσιών'
+    ];
+
+    prosRoles.forEach(role => addWitnessCard('pros', role));
+    defRoles.forEach(role => addWitnessCard('def', role));
+  }
+
+  document.addEventListener('DOMContentLoaded', prefillWitnessesFromText);
+
+  // --- Χρονόμετρο ---
+  let timerInterval = null;
+  let remainingSeconds = 0;
+
+  function updateTimerDisplay() {
+    const min = Math.floor(remainingSeconds / 60);
+    const sec = remainingSeconds % 60;
+    document.getElementById('display-min').textContent = String(min).padStart(2, '0');
+    document.getElementById('display-sec').textContent = String(sec).padStart(2, '0');
+  }
+
+  function startTimer() {
+    const min = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const sec = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = min * 60 + sec;
+
+    const speaker = document.getElementById('speaker-select').value;
+    document.getElementById('current-speaker').textContent = 'Τώρα μιλά: ' + speaker;
+
+    if (remainingSeconds <= 0) {
+      alert('Ορίστε έναν χρόνο μεγαλύτερο του μηδενός.');
+      return;
+    }
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+    }
+
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      updateTimerDisplay();
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        alert('Τέλος χρόνου για τον/την ομιλητή/τρια!');
+      }
+    }, 1000);
+  }
+
+  function resetTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    const min = parseInt(document.getElementById('timer-minutes').value) || 0;
+    const sec = parseInt(document.getElementById('timer-seconds').value) || 0;
+    remainingSeconds = min * 60 + sec;
+    updateTimerDisplay();
+  }
+
+  document.getElementById('speaker-select').addEventListener('change', (e) => {
+    document.getElementById('current-speaker').textContent = 'Τώρα μιλά: ' + e.target.value;
+  });
+
+  // --- Rubric γύρου ---
+  function safeScore(id) {
+    const el = document.getElementById(id);
+    if (!el) return 0;
+    const v = parseInt(el.value);
+    if (isNaN(v)) return 0;
+    return Math.min(4, Math.max(1, v));
+  }
+
+  function calculateRoundScores() {
+    const p1 = safeScore('rubric-pros-1');
+    const p2 = safeScore('rubric-pros-2');
+    const p3 = safeScore('rubric-pros-3');
+    const p4 = safeScore('rubric-pros-4');
+    const d1 = safeScore('rubric-def-1');
+    const d2 = safeScore('rubric-def-2');
+    const d3 = safeScore('rubric-def-3');
+    const d4 = safeScore('rubric-def-4');
+
+    const prosTotal = p1 + p2 + p3 + p4;
+    const defTotal = d1 + d2 + d3 + d4;
+    const maxTotal = 16;
+
+    const resEl = document.getElementById('round-results');
+    const fill = document.getElementById('round-progress-fill');
+    const label = document.getElementById('round-progress-label');
+
+    let text =
+      `Κατηγορία: <strong>${prosTotal}</strong>/16, ` +
+      `Υπεράσπιση: <strong>${defTotal}</strong>/16. `;
+
+    if (prosTotal > defTotal) {
+      text += 'Σε αυτόν τον γύρο, οι κριτές βρήκαν πιο πειστική την Κατηγορία.';
+    } else if (defTotal > prosTotal) {
+      text += 'Σε αυτόν τον γύρο, οι κριτές βρήκαν πιο πειστική την Υπεράσπιση.';
+    } else {
+      text += 'Σε αυτόν τον γύρο, οι δύο πλευρές κρίθηκαν ισάξιες.';
+    }
+    resEl.innerHTML = text;
+
+    const prosPercent = (prosTotal / maxTotal) * 100;
+    fill.style.width = `${Math.max(5, prosPercent)}%`;
+    label.textContent =
+      `Δείκτης γύρου: ${prosTotal} / ${maxTotal} υπέρ της Κατηγορίας (όσο πιο δεξιά, τόσο ισχυρότερη η πλευρά της Κατηγορίας).`;
+  }
+
+  // --- Εκτύπωση (βοηθητικό) ---
+  function openPrintWithContent(html) {
+    const area = document.getElementById('print-summary');
+    if (!area) return;
+    area.innerHTML = html;
+    window.print();
+  }
+
+  // --- Εκτύπωση επιχειρημάτων ---
+  function printArguments() {
+    const prosCards = document.querySelectorAll('#pros-arguments .arg-card');
+    const defCards = document.querySelectorAll('#def-arguments .arg-card');
+
+    let html = '<h1>Η Δίκη της Φραγκογιαννούς – Τράπεζα επιχειρημάτων</h1>';
+
+    html += '<h2>Επιχειρήματα Κατηγορίας</h2>';
+    if (prosCards.length === 0) {
+      html += '<p>(Δεν έχουν καταχωριστεί επιχειρήματα Κατηγορίας.)</p>';
+    } else {
+      prosCards.forEach((card, idx) => {
+        const texts = card.querySelectorAll('textarea');
+        html += `<h3>Επιχείρημα ${idx + 1}</h3>`;
+        texts.forEach((t, i) => {
+          const label =
+            i === 0 ? 'Διατύπωση:' :
+            i === 1 ? 'Στήριξη από το κείμενο:' :
+                      'Σχόλιο για τη δίκη:';
+          html += `<p><strong>${label}</strong> ${t.value || '-'}</p>`;
+        });
+      });
+    }
+
+    html += '<h2>Επιχειρήματα Υπεράσπισης</h2>';
+    if (defCards.length === 0) {
+      html += '<p>(Δεν έχουν καταχωριστεί επιχειρήματα Υπεράσπισης.)</p>';
+    } else {
+      defCards.forEach((card, idx) => {
+        const texts = card.querySelectorAll('textarea');
+        html += `<h3>Επιχείρημα ${idx + 1}</h3>`;
+        texts.forEach((t, i) => {
+          const label =
+            i === 0 ? 'Διατύπωση:' :
+            i === 1 ? 'Στήριξη από το κείμενο:' :
+                      'Σχόλιο για τη δίκη:';
+          html += `<p><strong>${label}</strong> ${t.value || '-'}</p>`;
+        });
+      });
+    }
+
+    openPrintWithContent(html);
+  }
+
+  // --- Εκτύπωση μαρτύρων ---
+  function printWitnesses() {
+    const prosCards = document.querySelectorAll('#pros-witnesses .witness-card');
+    const defCards = document.querySelectorAll('#def-witnesses .witness-card');
+
+    let html = '<h1>Η Δίκη της Φραγκογιαννούς – Μάρτυρες &amp; καταθέσεις</h1>';
+
+    html += '<h2>Μάρτυρες Κατηγορίας</h2>';
+    if (prosCards.length === 0) {
+      html += '<p>(Δεν έχουν καταχωριστεί μάρτυρες Κατηγορίας.)</p>';
+    } else {
+      prosCards.forEach((card, idx) => {
+        const name = card.querySelector('input[type="text"]')?.value || '';
+        const texts = card.querySelectorAll('textarea');
+        html += `<h3>Μάρτυρας ${idx + 1}</h3>`;
+        html += `<p><strong>Ρόλος:</strong> ${name || '-'}</p>`;
+        texts.forEach((t, i) => {
+          const label = i === 0 ? 'Τι γνωρίζει:' : 'Πώς βοηθά την Κατηγορία:';
+          html += `<p><strong>${label}</strong> ${t.value || '-'}</p>`;
+        });
+      });
+    }
+
+    html += '<h2>Μάρτυρες Υπεράσπισης</h2>';
+    if (defCards.length === 0) {
+      html += '<p>(Δεν έχουν καταχωριστεί μάρτυρες Υπεράσπισης.)</p>';
+    } else {
+      defCards.forEach((card, idx) => {
+        const name = card.querySelector('input[type="text"]')?.value || '';
+        const texts = card.querySelectorAll('textarea');
+        html += `<h3>Μάρτυρας ${idx + 1}</h3>`;
+        html += `<p><strong>Ρόλος:</strong> ${name || '-'}</p>`;
+        texts.forEach((t, i) => {
+          const label = i === 0 ? 'Τι γνωρίζει:' : 'Πώς βοηθά την Υπεράσπιση:';
+          html += `<p><strong>${label}</strong> ${t.value || '-'}</p>`;
+        });
+      });
+    }
+
+    openPrintWithContent(html);
+  }
+
+  // --- Εκτύπωση rubric γύρου ---
+  function printRound() {
+    const prosScores = [
+      safeScore('rubric-pros-1'),
+      safeScore('rubric-pros-2'),
+      safeScore('rubric-pros-3'),
+      safeScore('rubric-pros-4')
+    ];
+    const defScores = [
+      safeScore('rubric-def-1'),
+      safeScore('rubric-def-2'),
+      safeScore('rubric-def-3'),
+      safeScore('rubric-def-4')
+    ];
+    const prosTotal = prosScores.reduce((a,b)=>a+b,0);
+    const defTotal = defScores.reduce((a,b)=>a+b,0);
+    const notes = document.getElementById('judges-notes')?.value || '';
+
+    let html = '<h1>Η Δίκη της Φραγκογιαννούς – Αξιολόγηση γύρου</h1>';
+    html += '<h2>Βαθμολογίες κριτηρίων</h2>';
+
+    const critLabels = [
+      'Χρήση στοιχείων από το κείμενο',
+      'Λογική & οργάνωση επιχειρημάτων',
+      'Σεβασμός στον αντίλογο',
+      'Πειστικότητα συνολικού λόγου'
+    ];
+
+    html += '<table style="border-collapse:collapse;width:100%;font-size:0.95rem;">';
+    html += '<tr><th style="border:1px solid #ccc;padding:4px;text-align:left;">Κριτήριο</th><th style="border:1px solid #ccc;padding:4px;">Κατηγορία</th><th style="border:1px solid #ccc;padding:4px;">Υπεράσπιση</th></tr>';
+    critLabels.forEach((label, i) => {
+      html += `<tr>
+        <td style="border:1px solid #ccc;padding:4px;">${label}</td>
+        <td style="border:1px solid #ccc;padding:4px;text-align:center;">${prosScores[i] || '-'}</td>
+        <td style="border:1px solid #ccc;padding:4px;text-align:center;">${defScores[i] || '-'}</td>
+      </tr>`;
+    });
+    html += `<tr>
+      <td style="border:1px solid #ccc;padding:4px;font-weight:bold;">Σύνολο</td>
+      <td style="border:1px solid #ccc;padding:4px;text-align:center;font-weight:bold;">${prosTotal}</td>
+      <td style="border:1px solid #ccc;padding:4px;text-align:center;font-weight:bold;">${defTotal}</td>
+    </tr>`;
+    html += '</table>';
+
+    html += '<h2>Συνολικό σχόλιο κριτών</h2>';
+    html += `<p>${notes || '(Δεν έχουν καταχωριστεί σημειώσεις.)'}</p>`;
+
+    openPrintWithContent(html);
+  }
+
+  // --- Εκτύπωση τελικών αποτελεσμάτων ---
+  function printResults() {
+    const preText = document.getElementById('pre-results')?.innerHTML || '';
+    const postText = document.getElementById('post-results')?.innerHTML || '';
+    const summary = document.getElementById('class-summary')?.value || '';
+
+    let html = '<h1>Η Δίκη της Φραγκογιαννούς – Αποτελέσματα &amp; Συμπέρασμα</h1>';
+
+    html += '<h2>Αρχική ψηφοφορία</h2>';
+    html += `<p>${preText || 'Δεν καταγράφηκε.'}</p>`;
+
+    html += '<h2>Τελική ψηφοφορία</h2>';
+    html += `<p>${postText || 'Δεν καταγράφηκε.'}</p>`;
+
+    html += '<h2>Συλλογικό συμπέρασμα της τάξης</h2>';
+    html += `<p>${summary || '(Δεν έχει γραφτεί ακόμη.)'}</p>`;
+
+    openPrintWithContent(html);
+  }
+</script>
+</body>
+</html>
